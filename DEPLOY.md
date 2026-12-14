@@ -5,7 +5,7 @@
 ## Что понадобится
 - Аккаунт на https://github.com
 - Аккаунт на https://vercel.com (удобнее всего войти через GitHub)
-- Установленные Node.js 18+ (лучше 20) и Git
+- Установленные Node.js 24.x и Git (проект фиксирует Node.js 24.x в package.json и .nvmrc)
 
 ## 1. Проверьте проект локально
 ```bash
@@ -36,7 +36,8 @@ git push -u origin main
    - Framework Preset: **Vite**
    - Build Command: `npm run build`
    - Output Directory: `dist`
-   - Node.js Version: 20.x (Settings → General)
+   - Node.js Version: 24.x (Settings → Build and Deployment). В `package.json` и `.nvmrc` также задана версия 24
+   - Root Directory: пусто (`package.json` и `index.html` должны лежать в корне репозитория)
 4. Нажмите **Deploy**. Через 1–2 минуты появится ссылка на сайт.
 
 ## 4. Проверьте опубликованный сайт
@@ -67,7 +68,8 @@ Vercel сам соберёт и опубликует новую версию. К
 | 404 при обновлении страницы | Убедитесь, что `vercel.json` лежит в корне репозитория и загружен на GitHub |
 | Сборка падает | Откройте лог в Deployments. Выполните `npm run build` локально, исправьте ошибку и сделайте `git push` |
 | Пустая страница | Проверьте, что Output Directory — `dist`, и откройте консоль браузера (F12) |
-| Другая версия Node | Settings → General → Node.js Version → 20.x |
+| Другая версия Node или ошибка про Node.js 20 | Settings → Build and Deployment → Node.js Version → 24.x. Node.js 20 на Vercel отключён |
+| Ошибка про `/src/main.jsx` или `index.html` не найден | 1) В репозитории `package.json` и `index.html` должны быть в корне, а не внутри вложенной папки `velora/`. Если они во вложенной папке, укажите её в Settings → Build and Deployment → Root Directory. 2) Файл должен называться ровно `main.jsx` (не `Main.jsx`): на Vercel регистр букв важен. Перед сборкой это проверяет `scripts/check-structure.mjs` |
 | Нет шрифтов | Шрифты загружаются с Google Fonts; без интернета используются Georgia и системный шрифт |
 
 ## Важно знать

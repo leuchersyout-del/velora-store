@@ -1,0 +1,9 @@
+VELORA — загрузка исправленного проекта в GitHub
+
+Важно: в корне репозитория GitHub должны лежать index.html, package.json, package-lock.json, vite.config.js, vercel.json и папки public/, scripts/, src/.
+
+Загружайте содержимое этой папки проекта, а не внешнюю папку velora целиком. В GitHub откройте Add file → Upload files и перетащите папки public, scripts, src вместе с файлами из корня проекта в область загрузки. Подтвердите Commit changes. Одноимённые файлы будут заменены, новые папки/файлы добавлены.
+
+После загрузки проверьте, что в корне GitHub видны папки public, scripts, src, а index.html и package.json лежат рядом с ними. Внутри src должен находиться src/main.jsx. Затем Vercel должен автоматически запустить новую сборку после коммита.
+
+Для Vercel используйте Root Directory = ./, Framework = Vite, Build Command = npm run build, Output Directory = dist, Node.js = 24.x.
